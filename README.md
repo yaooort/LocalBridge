@@ -3,6 +3,7 @@
   <h1>LocalBridge</h1>
   <p><strong>让远程服务器上的程序通过你的 Mac 访问网站和 API。</strong></p>
   <p>macOS 14+ · Apple Silicon 与 Intel · SSH · SOCKS5 / HTTP</p>
+  <p><a href="https://github.com/yaooort/LocalBridge/releases/download/v1.0.3/LocalBridge-1.0.3-universal.dmg"><strong>下载 LocalBridge 1.0.3（DMG，1.1 MB）</strong></a> · <a href="https://github.com/yaooort/LocalBridge/releases/tag/v1.0.3">版本说明</a> · <a href="https://github.com/yaooort/LocalBridge/releases/download/v1.0.3/LocalBridge-1.0.3-universal.dmg.sha256">SHA-256</a></p>
   <p><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
   <p><a href="#start">快速开始</a> · <a href="#python">Python 示例</a> · <a href="#troubleshooting">常见问题</a> · <a href="#development">开发与测试</a></p>
 </div>
@@ -34,18 +35,24 @@ Mac 无需公网 IP 或路由器端口映射。服务器只需允许 SSH 远程�
 
 ## 快速开始
 
-### 1. 在 Mac 上构建并打开应用
+### 1. 在 Mac 上安装
 
-准备 macOS 14 或更高版本，以及包含 Swift 5.9 或更新版本的 Xcode 或 Command Line Tools。在终端运行以下命令。
+[下载 LocalBridge 1.0.3 通用安装包](https://github.com/yaooort/LocalBridge/releases/download/v1.0.3/LocalBridge-1.0.3-universal.dmg)。打开 DMG，把 `LocalBridge.app` 拖到「应用程序」文件夹，再从那里打开。支持 macOS 14 或更高版本，Apple Silicon 与 Intel 共用同一个安装包。
+
+镜像内的应用已通过 Developer ID 签名和 Apple 公证。安装无需 Xcode。需要自行编译时，请看[开发与测试](#development)。
+
+<details>
+<summary>如何核对下载文件的 SHA-256</summary>
+
+将 [SHA-256 校验文件](https://github.com/yaooort/LocalBridge/releases/download/v1.0.3/LocalBridge-1.0.3-universal.dmg.sha256)与 DMG 保存到同一个目录。在该目录打开终端并运行以下命令。
 
 ```bash
-git clone https://github.com/yaooort/LocalBridge.git
-cd LocalBridge
-./Scripts/build.sh
-open dist/LocalBridge.app
+shasum -a 256 -c LocalBridge-1.0.3-universal.dmg.sha256
 ```
 
-构建脚本会生成本地签名的通用应用，包含主程序、SSH 认证助手和图标。日常使用可以把 `dist/LocalBridge.app` 拖到「应用程序」文件夹。
+输出文件名和 `OK` 表示校验通过。
+
+</details>
 
 ### 2. 在 Mac 上连接服务器
 
@@ -119,7 +126,16 @@ print(response.json()["origin"])
 
 ## 开发与测试
 
-项目使用 SwiftUI、AppKit 和 Swift Package Manager，无第三方 Swift 依赖。用 Xcode 打开 [Package.swift](Package.swift) 即可查看源码。
+项目使用 SwiftUI、AppKit 和 Swift Package Manager，无第三方 Swift 依赖。请安装含 Swift 5.9 或更新版本的 Xcode 或 Command Line Tools。
+
+```bash
+git clone https://github.com/yaooort/LocalBridge.git
+cd LocalBridge
+./Scripts/build.sh
+open dist/LocalBridge.app
+```
+
+构建脚本会生成本地签名的通用应用，包含主程序、SSH 认证助手和图标。可以用 Xcode 打开 [Package.swift](Package.swift) 查看源码，或在项目根目录运行测试。
 
 ```bash
 swift test

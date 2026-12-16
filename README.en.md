@@ -3,6 +3,7 @@
   <h1>LocalBridge</h1>
   <p><strong>Let programs on a remote server reach websites and APIs through your Mac.</strong></p>
   <p>macOS 14+ · Apple Silicon and Intel · SSH · SOCKS5 / HTTP</p>
+  <p><a href="https://github.com/yaooort/LocalBridge/releases/download/v1.0.3/LocalBridge-1.0.3-universal.dmg"><strong>Download LocalBridge 1.0.3 (DMG, 1.1 MB)</strong></a> · <a href="https://github.com/yaooort/LocalBridge/releases/tag/v1.0.3">Release notes</a> · <a href="https://github.com/yaooort/LocalBridge/releases/download/v1.0.3/LocalBridge-1.0.3-universal.dmg.sha256">SHA-256</a></p>
   <p><a href="README.md">简体中文</a> · <strong>English</strong></p>
   <p><a href="#start">Quick start</a> · <a href="#python">Python example</a> · <a href="#troubleshooting">Troubleshooting</a> · <a href="#development">Development</a></p>
 </div>
@@ -36,18 +37,24 @@ Your Mac needs no public IP address or router port forwarding. The server needs 
 
 ## Quick start
 
-### 1. Build and open the app on your Mac
+### 1. Install on your Mac
 
-Use macOS 14 or later with Xcode or Command Line Tools that include Swift 5.9 or later.
+[Download the LocalBridge 1.0.3 universal DMG](https://github.com/yaooort/LocalBridge/releases/download/v1.0.3/LocalBridge-1.0.3-universal.dmg). Open the disk image, drag `LocalBridge.app` into Applications, then open it from there. The same download works on Apple Silicon and Intel Macs running macOS 14 or later.
+
+The app inside the disk image is signed with Developer ID and notarized by Apple. No Xcode installation is needed. To build from source, see [Development](#development).
+
+<details>
+<summary>Optional SHA-256 verification</summary>
+
+Save the [SHA-256 checksum file](https://github.com/yaooort/LocalBridge/releases/download/v1.0.3/LocalBridge-1.0.3-universal.dmg.sha256) alongside the DMG. Open a terminal in that directory and run the following command.
 
 ```bash
-git clone https://github.com/yaooort/LocalBridge.git
-cd LocalBridge
-./Scripts/build.sh
-open dist/LocalBridge.app
+shasum -a 256 -c LocalBridge-1.0.3-universal.dmg.sha256
 ```
 
-The build produces a locally signed Universal 2 app with the SSH authentication helper and icon. For everyday use, drag `dist/LocalBridge.app` into Applications.
+The filename followed by `OK` confirms a match.
+
+</details>
 
 ### 2. Connect to your server from the Mac
 
@@ -121,7 +128,16 @@ With `socks5h`, the proxy resolves the destination hostname. For a local HTTP pr
 
 ## Development
 
-LocalBridge uses SwiftUI, AppKit and Swift Package Manager with no external Swift dependencies. Open [Package.swift](Package.swift) in Xcode to explore the project.
+LocalBridge uses SwiftUI, AppKit and Swift Package Manager with no external Swift dependencies. Install Xcode or Command Line Tools with Swift 5.9 or later.
+
+```bash
+git clone https://github.com/yaooort/LocalBridge.git
+cd LocalBridge
+./Scripts/build.sh
+open dist/LocalBridge.app
+```
+
+The build produces a locally signed Universal 2 app with its SSH authentication helper and icon. Open [Package.swift](Package.swift) in Xcode to explore the project, or run the tests from the project root.
 
 ```bash
 swift test

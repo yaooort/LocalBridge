@@ -1,0 +1,20 @@
+# SwiftPM, Xcode and local builds
+/.build/
+/.swiftpm/
+/dist/
+/DerivedData/
+xcuserdata/
+*.xcuserstate
+.DS_Store
+
+# Local test reports, screenshots, developer settings and signing material
+/verification/
+.env
+.env.*
+*.p12
+*.p8
+*.key
+*.pem
+*.mobileprovision
+*.provisionprofile
+*.keychain-db

@@ -1,0 +1,19 @@
+LocalBridge 1.0.3
+
+支持 Apple Silicon（M 系列 / arm64）及 Intel（x86_64 / amd64）。
+系统要求：macOS 14 或以上。
+
+安装
+1. 将 LocalBridge.app 拖到 Applications 文件夹。
+2. 从应用程序中打开 LocalBridge。
+3. 输入服务器地址、SSH 用户名和密码，点击「启动连接」。
+   默认用户名 root，SSH 端口 22；可以按实际情况修改。
+4. 连接成功后，在「使用方法」中复制 Python 代理示例到服务器。
+
+关闭窗口后会继续在顶部菜单栏运行；退出应用会停止桥接。
+密码仅在本次运行中保留，退出后需重新输入。
+
+发布检查
+正式发布包中的应用必须通过 Developer ID 签名、Apple 公证票据与系统分发检查。
+
+LocalBridge

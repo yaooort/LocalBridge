@@ -1,8 +1,8 @@
 <div align="center">
   <img src="docs/images/app-icon.png" width="84" height="84" alt="LocalBridge 图标" />
   <h1>LocalBridge</h1>
-  <p><strong>让远程服务器上的程序通过你的 Mac 访问网站和 API。</strong></p>
-  <p>macOS 14+ · Apple Silicon 与 Intel · SSH · SOCKS5 / HTTP</p>
+  <p><strong>让远程服务器上的程序通过你的 Mac 或 Windows 电脑访问网站和 API。</strong></p>
+  <p>macOS 14+ · Windows 10 1809+ · SSH · SOCKS5 / HTTP</p>
   <p><a href="https://github.com/yaooort/LocalBridge/releases/download/v1.0.3/LocalBridge-1.0.3-universal.dmg"><strong>下载 LocalBridge 1.0.3（DMG，1.1 MB）</strong></a> · <a href="https://github.com/yaooort/LocalBridge/releases/tag/v1.0.3">版本说明</a> · <a href="https://github.com/yaooort/LocalBridge/releases/download/v1.0.3/LocalBridge-1.0.3-universal.dmg.sha256">SHA-256</a></p>
   <p><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
   <p><a href="#start">快速开始</a> · <a href="#python">Python 示例</a> · <a href="#troubleshooting">常见问题</a> · <a href="#development">开发与测试</a></p>
@@ -20,6 +20,8 @@
     <td align="center"><strong>使用方法</strong><br />复制当前配置对应的 Python 和 curl 示例</td>
   </tr>
 </table>
+
+本页以 Mac 版为例。Windows 版的系统要求、使用方法和构建步骤见 [Windows 说明](windows/README.md)。
 
 ## 工作原理
 
@@ -126,6 +128,8 @@ print(response.json()["origin"])
 
 ## 开发与测试
 
+Windows 版使用 Go 与 WebView2，构建和测试方法见 [Windows 说明](windows/README.md#开发)。以下为 Mac 版。
+
 项目使用 SwiftUI、AppKit 和 Swift Package Manager，无第三方 Swift 依赖。请安装含 Swift 5.9 或更新版本的 Xcode 或 Command Line Tools。
 
 ```bash
@@ -149,4 +153,5 @@ swift test
 | [LocalBridge](Sources/LocalBridge) | 窗口、菜单栏、登录项和断线重连 |
 | [LocalBridgeAskPass](Sources/LocalBridgeAskPass) | 密码、密钥口令及主机指纹确认 |
 | [Tests](Tests/BridgeCoreTests) | 单元与集成测试 |
+| [windows](windows) | Windows 版的全部源码 |
 | [Scripts](Scripts) | 构建、签名及打包，详见[分发指南](docs/RELEASING.md) |

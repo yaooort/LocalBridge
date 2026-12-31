@@ -3,7 +3,8 @@
   <h1>LocalBridge</h1>
   <p><strong>让远程服务器上的程序通过你的 Mac 或 Windows 电脑访问网站和 API。</strong></p>
   <p>macOS 14+ · Windows 10 1809+ · SSH · SOCKS5 / HTTP</p>
-  <p><a href="https://github.com/yaooort/LocalBridge/releases/download/v1.0.3/LocalBridge-1.0.3-universal.dmg"><strong>下载 LocalBridge 1.0.3（DMG，1.1 MB）</strong></a> · <a href="https://github.com/yaooort/LocalBridge/releases/tag/v1.0.3">版本说明</a> · <a href="https://github.com/yaooort/LocalBridge/releases/download/v1.0.3/LocalBridge-1.0.3-universal.dmg.sha256">SHA-256</a></p>
+  <p><a href="https://github.com/yaooort/LocalBridge/releases/download/v1.0.3/LocalBridge-1.0.3-universal.dmg"><strong>下载 Mac 版 1.0.3（DMG，1.1 MB）</strong></a> · <a href="https://github.com/yaooort/LocalBridge/releases/tag/v1.0.3">版本说明</a> · <a href="https://github.com/yaooort/LocalBridge/releases/download/v1.0.3/LocalBridge-1.0.3-universal.dmg.sha256">SHA-256</a></p>
+  <p><a href="https://github.com/yaooort/LocalBridge/releases/download/v1.0.3-windows/LocalBridge-1.0.3-windows-amd64.exe"><strong>下载 Windows 版 1.0.3（x64，12.2 MB）</strong></a> · <a href="https://github.com/yaooort/LocalBridge/releases/download/v1.0.3-windows/LocalBridge-1.0.3-windows-arm64.exe">ARM64</a> · <a href="https://github.com/yaooort/LocalBridge/releases/tag/v1.0.3-windows">版本说明与 SHA-256</a></p>
   <p><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
   <p><a href="#start">快速开始</a> · <a href="#python">Python 示例</a> · <a href="#troubleshooting">常见问题</a> · <a href="#development">开发与测试</a></p>
 </div>

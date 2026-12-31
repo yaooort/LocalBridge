@@ -12,7 +12,9 @@
 
 ## 使用
 
-应用是单个 exe，无需安装，也不需要管理员权限。x64 电脑选择文件名含 `amd64` 的版本，ARM 电脑选择 `arm64`。请把它放在固定位置后再打开，运行期间不要移动或改名。文件夹可以包含中文，文件名请保持英文。
+下载 [x64 版](https://github.com/yaooort/LocalBridge/releases/download/v1.0.3-windows/LocalBridge-1.0.3-windows-amd64.exe)或 [ARM64 版](https://github.com/yaooort/LocalBridge/releases/download/v1.0.3-windows/LocalBridge-1.0.3-windows-arm64.exe)，多数电脑选 x64。SHA-256 见[版本说明](https://github.com/yaooort/LocalBridge/releases/tag/v1.0.3-windows)。
+
+应用是单个 exe，无需安装，也不需要管理员权限。请把它放在固定位置后再打开，运行期间不要移动或改名。文件夹可以包含中文，文件名请保持英文。
 
 当前构建没有代码签名，SmartScreen 可能会拦截。请只运行自己构建或来源可信的文件，并核对 SHA-256。
 

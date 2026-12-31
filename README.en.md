@@ -1,8 +1,8 @@
 <div align="center">
   <img src="docs/images/app-icon.png" width="84" height="84" alt="LocalBridge app icon" />
   <h1>LocalBridge</h1>
-  <p><strong>Let programs on a remote server reach websites and APIs through your Mac.</strong></p>
-  <p>macOS 14+ · Apple Silicon and Intel · SSH · SOCKS5 / HTTP</p>
+  <p><strong>Let programs on a remote server reach websites and APIs through your Mac or Windows PC.</strong></p>
+  <p>macOS 14+ · Windows 10 1809+ · SSH · SOCKS5 / HTTP</p>
   <p><a href="https://github.com/yaooort/LocalBridge/releases/download/v1.0.3/LocalBridge-1.0.3-universal.dmg"><strong>Download LocalBridge 1.0.3 (DMG, 1.1 MB)</strong></a> · <a href="https://github.com/yaooort/LocalBridge/releases/tag/v1.0.3">Release notes</a> · <a href="https://github.com/yaooort/LocalBridge/releases/download/v1.0.3/LocalBridge-1.0.3-universal.dmg.sha256">SHA-256</a></p>
   <p><a href="README.md">简体中文</a> · <strong>English</strong></p>
   <p><a href="#start">Quick start</a> · <a href="#python">Python example</a> · <a href="#troubleshooting">Troubleshooting</a> · <a href="#development">Development</a></p>
@@ -22,6 +22,8 @@ If a script on your server needs to reach an API from your home or office networ
 </table>
 
 The current app interface is in Simplified Chinese. The steps below include the labels you'll see on screen.
+
+This page describes the Mac app. For Windows requirements, usage and build steps, see the [Windows guide in Chinese](windows/README.md).
 
 ## How it works
 
@@ -128,7 +130,9 @@ With `socks5h`, the proxy resolves the destination hostname. For a local HTTP pr
 
 ## Development
 
-LocalBridge uses SwiftUI, AppKit and Swift Package Manager with no external Swift dependencies. Install Xcode or Command Line Tools with Swift 5.9 or later.
+The Windows app uses Go and WebView2. See the [Windows guide in Chinese](windows/README.md#开发) to build and test it. The rest of this section covers the Mac app.
+
+The Mac app uses SwiftUI, AppKit and Swift Package Manager with no external Swift dependencies. Install Xcode or Command Line Tools with Swift 5.9 or later.
 
 ```bash
 git clone https://github.com/yaooort/LocalBridge.git
@@ -151,4 +155,5 @@ Integration tests use temporary keys, random loopback ports and the local `sshd`
 | [LocalBridge](Sources/LocalBridge) | Dashboard, menu bar, login items and reconnection |
 | [LocalBridgeAskPass](Sources/LocalBridgeAskPass) | Password, passphrase and host key prompts |
 | [Tests](Tests/BridgeCoreTests) | Unit and integration tests |
+| [windows](windows) | All source code for the Windows app |
 | [Scripts](Scripts) | Build, signing and packaging tools. See the [distribution guide in Chinese](docs/RELEASING.md). |

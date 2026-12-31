@@ -1,0 +1,32 @@
+name: Windows
+
+on:
+  push:
+    paths: ["windows/**", "Scripts/build-windows.sh", ".github/workflows/windows.yml"]
+  pull_request:
+    paths: ["windows/**", "Scripts/build-windows.sh", ".github/workflows/windows.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: windows/go.mod
+          cache-dependency-path: windows/go.sum
+      # Uses the runner's own Windows OpenSSH client, named pipes and job objects.
+      - run: ssh -V && go test -v ./...
+        working-directory: windows
+      - run: ./Scripts/build-windows.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LocalBridge-windows
+          path: dist/LocalBridge-*-windows-*

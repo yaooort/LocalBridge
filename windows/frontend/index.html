@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LocalBridge</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg hidden>
+  <defs>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M20 8H5m4-4L5 8l4 4M4 16h15m-4-4 4 4-4 4"/></symbol>
+    <symbol id="i-tray" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 16h18M15 18h3"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></symbol>
+    <symbol id="i-check-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 7.500-8 9-4.500-1.500-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></symbol>
+    <symbol id="i-lock-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 7.500-8 9-4.500-1.500-8-4-8-9V6z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10 11V9.500a2 2 0 014 0V11"/></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v8M7 6.500a8 8 0 1010 0"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.300h18M3 14.700h18M17.500 6.700v.1M17.500 12v.1M17.500 17.300v.1"/></symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M2.500 18.500h19"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 7h10m4 0h4M3 17h4m4 0h10"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+    <symbol id="i-braces" viewBox="0 0 24 24"><path d="M9 4C6 4 7 7 7 9s-1 3-3 3c2 0 3 1 3 3s-1 5 2 5M15 4c3 0 2 3 2 5s1 3 3 3c-2 0-3 1-3 3s1 5-2 5"/></symbol>
+    <symbol id="i-lines" viewBox="0 0 24 24"><path d="M4 6h16M4 12h11M4 18h16"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16a2 2 0 01-1-2V5a2 2 0 012-2h8a2 2 0 012 2"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 9.500a13 13 0 0118 0M6 13a8.500 8.500 0 0112 0M9 16.300a4.300 4.300 0 016 0M12 19.500v.1"/></symbol>
+    <symbol id="i-nodes" viewBox="0 0 24 24"><circle cx="5" cy="7" r="2"/><circle cx="19" cy="7" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7 7h10M6 9l5 7M18 9l-5 7"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor"/><path d="M8 12l3 3 5-6" stroke="#fff"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.1"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M6 18L18 6M9 6h9v9"/></symbol>
+  </defs>
+</svg>
+
+<header>
+  <span class="logo"><svg><use href="#i-swap"/></svg></span>
+  <div><h1>LocalBridge</h1><p>把这台电脑的网络，分享给服务器</p></div>
+  <span class="pill"><svg><use href="#i-tray"/></svg>系统托盘常驻</span>
+</header>
+
+<section class="top">
+  <div class="hero" id="hero" data-state="idle">
+    <span class="badge"><svg><use id="heroIcon" href="#i-globe"/></svg></span>
+    <div class="status" role="status">
+      <p class="eyebrow"><i></i><span id="eyebrow">READY WHEN YOU ARE</span><time id="uptime"></time></p>
+      <h2 id="title">等待连接</h2>
+      <p id="detail"></p>
+    </div>
+    <button id="toggle" title="Ctrl + Enter"><svg><use id="toggleIcon" href="#i-power"/></svg><span id="toggleText">启动连接</span></button>
+  </div>
+
+  <div class="route">
+    <div><svg><use href="#i-server"/></svg><p><b>你的服务器</b><span id="routeHost"></span></p></div>
+    <span class="hop">SSH 隧道<i></i></span>
+    <div><svg><use href="#i-laptop"/></svg><p><b>这台电脑</b><span id="routeLocal"></span></p></div>
+    <span class="hop">网络出口<i></i></span>
+    <div><svg><use href="#i-globe"/></svg><p><b>互联网</b><span>目标网站 / API</span></p></div>
+  </div>
+
+  <nav role="tablist">
+    <button role="tab" data-tab="connection" aria-selected="true"><svg><use href="#i-sliders"/></svg>连接设置</button>
+    <button role="tab" data-tab="usage" aria-selected="false"><svg><use href="#i-braces"/></svg>使用方法</button>
+    <button role="tab" data-tab="logs" aria-selected="false"><svg><use href="#i-lines"/></svg>运行日志</button>
+    <span>SSH 加密传输<svg><use href="#i-lock-shield"/></svg></span>
+  </nav>
+</section>
+
+<main>
+  <div class="panel columns" id="connection">
+    <form class="card" id="form" autocomplete="off">
+      <div class="heading"><svg><use href="#i-server"/></svg><div><h3>连接到服务器</h3><p>填写服务器信息，即可一键连接</p></div></div>
+      <fieldset id="settings">
+        <div class="row">
+          <label class="grow">服务器地址<input name="host" placeholder="IP、域名或 SSH 别名" spellcheck="false"></label>
+          <label style="width:170px">SSH 用户名<input name="username" placeholder="留空使用 SSH 配置" spellcheck="false"></label>
+        </div>
+        <div class="row">
+          <label class="grow"><span>SSH 密码 <small>可选</small></span>
+            <span class="password"><input id="password" type="password" placeholder="输入服务器登录密码" autocomplete="new-password"><button type="button" id="reveal" title="显示密码" aria-label="显示密码" aria-pressed="false"><svg><use href="#i-eye"/></svg></button></span>
+            <small>仅本次运行保留，留空可使用密钥或弹窗认证</small>
+          </label>
+          <label style="width:85px" title="默认 22，清空可使用 SSH 别名中的端口。">SSH 端口<input name="sshPort" placeholder="22" inputmode="numeric"></label>
+          <label style="width:120px">服务器代理端口<input name="remotePort" placeholder="18080" inputmode="numeric"></label>
+        </div>
+        <hr>
+        <div class="choice" role="radiogroup" aria-labelledby="routeLabel">
+          <b id="routeLabel">网络出口</b>
+          <div class="row">
+            <label class="option"><input type="radio" name="routeMode" value="direct"><svg><use href="#i-wifi"/></svg>电脑本机网络<svg class="tick"><use href="#i-check"/></svg></label>
+            <label class="option"><input type="radio" name="routeMode" value="localProxy"><svg><use href="#i-nodes"/></svg>本机已有代理<svg class="tick"><use href="#i-check"/></svg></label>
+          </div>
+          <small id="routeHint"></small>
+        </div>
+        <div class="row" id="proxyFields">
+          <label class="grow">本机代理端口<input name="localProxyPort" placeholder="7890" inputmode="numeric"></label>
+          <label style="width:170px">代理协议<select name="localProxyProtocol"><option value="http">HTTP / Mixed</option><option value="socks5">SOCKS5</option></select></label>
+        </div>
+        <details id="advanced">
+          <summary>高级选项 · SSH 密钥</summary>
+          <div class="row identity">
+            <input name="identityFile" class="grow" aria-label="SSH 私钥路径" placeholder="自动使用 SSH 配置和系统密钥" spellcheck="false">
+            <button type="button" class="small" id="chooseIdentity">选择…</button>
+            <button type="button" class="small" id="clearIdentity">清除</button>
+          </div>
+          <small>支持 %USERPROFILE%\.ssh\config 与 SSH agent；需要密码时会自动弹窗。</small>
+        </details>
+      </fieldset>
+      <p class="locked" id="locked">停止连接后可以修改配置</p>
+    </form>
+
+    <aside>
+      <div class="card">
+        <div class="heading"><svg><use href="#i-link"/></svg><div><h3>服务器代理地址</h3><p>在服务器上的 Python 中使用</p></div></div>
+        <div class="endpoint"><code id="proxyURL"></code><button id="copyURL" title="复制代理地址" aria-label="复制代理地址"><svg><use href="#i-copy"/></svg></button></div>
+        <button class="textlink" id="showUsage">查看 Python 接入示例<svg><use href="#i-arrow"/></svg></button>
+      </div>
+      <div class="card">
+        <h3>让连接随时就绪</h3>
+        <label class="switch"><span>断线自动重连<small>网络恢复后，自动重新连接</small></span><input type="checkbox" role="switch" id="autoReconnect"></label>
+        <label class="switch"><span>启动后自动连接<small>使用上次保存的服务器配置</small></span><input type="checkbox" role="switch" id="connectOnLaunch"></label>
+        <label class="switch"><span>登录时启动<small id="autostartHint">登录 Windows 后在系统托盘待命</small></span><input type="checkbox" role="switch" id="autostart"></label>
+        <button class="textlink" id="startupSettings" hidden>打开启动应用设置<svg><use href="#i-arrow"/></svg></button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="panel" id="usage" hidden>
+    <p class="note"><svg><use href="#i-info"/></svg>下面的代码在服务器上运行；LocalBridge 在这台电脑后台维持连接。</p>
+    <div class="card code"><div><h3>01  ·  安装 Python 依赖</h3><p>在运行脚本的 Python 环境中安装</p></div><button><svg><use href="#i-copy"/></svg>复制</button><pre>python3 -m pip install 'requests[socks]'</pre></div>
+    <div class="card code"><div><h3>02  ·  在 Python 中指定代理</h3><p>此示例返回请求使用的公网出口 IP</p></div><button><svg><use href="#i-copy"/></svg>复制</button><pre id="pythonExample"></pre></div>
+    <div class="card code"><div><h3>也可以通过环境变量配置</h3><p>适用于遵循 HTTP_PROXY / HTTPS_PROXY 的程序</p></div><button><svg><use href="#i-copy"/></svg>复制</button><pre id="environmentExample"></pre></div>
+    <div class="card code"><div><h3>快速检查代理</h3><p>可与这台电脑查询到的出口 IP 对照</p></div><button><svg><use href="#i-copy"/></svg>复制</button><pre id="curlExample"></pre></div>
+    <div class="card tips"><h3>使用小提示</h3><ul>
+      <li>电脑需保持联网，休眠时桥接会暂停，唤醒后自动恢复。</li>
+      <li>代理默认只监听服务器的 127.0.0.1，无需开放公网代理端口。</li>
+      <li>Python 在 Docker 中运行时，需配置容器访问宿主机代理端口。</li>
+      <li>系统代理软件请选「本机已有代理」，并填写它实际监听的端口。</li>
+    </ul></div>
+  </div>
+
+  <div class="panel" id="logs" hidden>
+    <div class="card">
+      <div class="heading"><svg><use href="#i-lines"/></svg><div><h3>运行日志</h3><p>最近 250 条记录，仅保留在本次运行中</p></div>
+        <span class="actions"><button class="small" id="copyLogs">复制</button><button class="small" id="clearLogs">清空</button></span></div>
+      <ol id="logList"></ol>
+    </div>
+  </div>
+</main>
+
+<footer><i></i>关掉窗口，连接仍在。点击任务栏右侧的托盘图标即可回来。<span>LOCALBRIDGE&nbsp; /&nbsp; 1.0</span></footer>
+
+<dialog id="prompt">
+  <form method="dialog">
+    <h3 id="promptTitle" tabindex="-1"></h3>
+    <p id="promptIntro"></p>
+    <pre id="promptMessage"></pre>
+    <input id="promptAnswer" type="password" autocomplete="new-password">
+    <div class="buttons"><button type="button" class="small" id="promptCancel">取消</button><button class="primary" id="promptAccept"></button></div>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
